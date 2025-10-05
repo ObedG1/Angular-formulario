@@ -1,0 +1,33 @@
+<h1>Formulario</h1>
+<div class="contenedor">
+
+    <form [formGroup]="formulario" (ngSubmit)="onSubmit()" class="formulario">
+        <div>
+            <label for="nombre">Nombre: </label>
+            <input id="nombre" type="text" formControlName="nombre">
+        </div>
+
+        <div>
+            <label for="apellido">Apellido: </label>
+            <input id="apellido" type="text" formControlName="apellido">
+        </div>
+
+     <div>
+         <label for="edad">Edad: </label>
+          <input id="edad" type="text" formControlName="edad">
+      </div>
+     <button type="submit">Enviar</button>
+    </form>
+
+
+
+    <div *ngIf="datosUsuario" class="Datos">
+        <div class="cabecera">
+        <h3>Datos</h3>
+        <button class="btn_cerrar" (click)="cerrarDatos()">Cerrar</button>
+        </div>
+        <p><strong>Nombre:</strong> {{ datosUsuario.nombre }}</p>
+        <p><strong>Apellido:</strong> {{ datosUsuario.apellido }}</p>
+        <p><strong>Edad:</strong> {{ datosUsuario.edad }}</p>
+    </div>
+</div>
